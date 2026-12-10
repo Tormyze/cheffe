@@ -126,12 +126,14 @@ export const loginUser = async (email: string, password: string) => {
   }
 
   // gera o token JWT (payload + segredo + expiração)
-  const secret = process.env.JWT_SECRET || "default_secret";
-  const token = jwt.sign(
-    { id: user.id, email: user.email },
-    secret,
-    { expiresIn: "7d" }
-  );
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT_SECRET não definido nas variáveis de ambiente.");
+  }
+
+  const token = jwt.sign({ id: user.id, email: user.email }, secret, {
+    expiresIn: "7d",
+  });
 
   // retornar dados do usuário (sem a senha) e o token
   const { password: _, ...userWithoutPassword } = user;
