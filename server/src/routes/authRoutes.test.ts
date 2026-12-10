@@ -1,6 +1,7 @@
 import request from "supertest";
 import app from "../app";
 import { prisma } from "../database/prisma";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 describe("POST /api/auth/register", () => {
   afterAll(async () => {

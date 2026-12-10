@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import app from "../app";
 import { prisma } from "../database/prisma";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 describe("Favorite Routes Integration Tests (/api/favorites)", () => {
   let token: string;

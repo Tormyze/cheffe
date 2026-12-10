@@ -1,12 +1,13 @@
 import { getAllRecipes, getRecipeById } from './recipeService';
 import { prisma } from '../database/prisma';
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 
 // mock do banco de dados Prisma
-jest.mock('../database/prisma', () => ({
+vi.mock('../database/prisma', () => ({
   prisma: {
     recipe: {
-      findMany: jest.fn(),
-      findUnique: jest.fn(),
+      findMany: vi.fn(),
+      findUnique: vi.fn(),
     },
   },
 }));
@@ -34,13 +35,13 @@ describe('Recipe Service - Testes Unitários', () => {
   ];
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('getAllRecipes()', () => {
     it('deve buscar todas as receitas do banco e formatá-las corretamente', async () => {
       // ensina o Prisma mockado a retornar os dados fictícios
-      (prisma.recipe.findMany as jest.Mock).mockResolvedValue(dbMockRecipes);
+      (prisma.recipe.findMany as Mock).mockResolvedValue(dbMockRecipes);
 
       const result = await getAllRecipes();
 
@@ -54,7 +55,7 @@ describe('Recipe Service - Testes Unitários', () => {
 
   describe('getRecipeById()', () => {
     it('deve retornar a receita formatada quando encontrar pelo ID', async () => {
-      (prisma.recipe.findUnique as jest.Mock).mockResolvedValue(dbMockRecipes[0]);
+      (prisma.recipe.findUnique as Mock).mockResolvedValue(dbMockRecipes[0]);
 
       const result = await getRecipeById('1');
 
@@ -67,7 +68,7 @@ describe('Recipe Service - Testes Unitários', () => {
     });
 
     it('deve retornar user nulo para receitas sem dono', async () => {
-      (prisma.recipe.findUnique as jest.Mock).mockResolvedValue({
+      (prisma.recipe.findUnique as Mock).mockResolvedValue({
         ...dbMockRecipes[0],
         user: null,
       });
@@ -78,7 +79,7 @@ describe('Recipe Service - Testes Unitários', () => {
     });
 
     it('deve retornar null se a receita não for encontrada', async () => {
-      (prisma.recipe.findUnique as jest.Mock).mockResolvedValue(null);
+      (prisma.recipe.findUnique as Mock).mockResolvedValue(null);
 
       const result = await getRecipeById('999');
 

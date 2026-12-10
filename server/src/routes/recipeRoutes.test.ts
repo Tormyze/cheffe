@@ -2,9 +2,10 @@ import request from "supertest";
 import jwt from "jsonwebtoken";
 import app from "../app";
 import * as recipeService from "../services/recipeService";
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 
 // mock da camada de serviço para testes HTTP
-jest.mock("../services/recipeService");
+vi.mock("../services/recipeService");
 
 describe("Recipe Routes & Controller (HTTP Integration)", () => {
   const mockFormattedRecipes = [
@@ -41,13 +42,13 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
   );
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe("GET /api/recipes", () => {
     it("deve responder com status 200 OK e a lista de receitas em JSON", async () => {
       // configura o serviço mockado para retornar os dados
-      (recipeService.getAllRecipes as jest.Mock).mockResolvedValue(
+      (recipeService.getAllRecipes as Mock).mockResolvedValue(
         mockFormattedRecipes,
       );
 
@@ -64,11 +65,11 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
 
     it("deve responder com status 500 caso o serviço lance um erro inesperado", async () => {
       // silencia o console.error apenas durante o teste
-      const consoleSpy = jest
+      const consoleSpy = vi
         .spyOn(console, "error")
         .mockImplementation(() => {});
 
-      (recipeService.getAllRecipes as jest.Mock).mockRejectedValue(
+      (recipeService.getAllRecipes as Mock).mockRejectedValue(
         new Error("Erro no banco"),
       );
 
@@ -82,7 +83,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
 
   describe("GET /api/recipes/:id", () => {
     it("deve retornar status 200 OK quando a receita for encontrada", async () => {
-      (recipeService.getRecipeById as jest.Mock).mockResolvedValue(
+      (recipeService.getRecipeById as Mock).mockResolvedValue(
         mockFormattedRecipes[0],
       );
 
@@ -92,7 +93,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
     });
 
     it("deve retornar status 404 Not Found quando a receita não existir", async () => {
-      (recipeService.getRecipeById as jest.Mock).mockResolvedValue(null);
+      (recipeService.getRecipeById as Mock).mockResolvedValue(null);
 
       const response = await request(app).get("/api/recipes/999").expect(404);
 
@@ -102,7 +103,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
 
   describe("POST /api/recipes", () => {
     it("deve criar uma receita para o usuário autenticado", async () => {
-      (recipeService.createRecipe as jest.Mock).mockResolvedValue({
+      (recipeService.createRecipe as Mock).mockResolvedValue({
         id: "recipe-1",
         ...recipePayload,
       });
@@ -148,7 +149,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
 
   describe("PATCH /api/recipes/:id", () => {
     it("deve editar uma receita do usuário autenticado", async () => {
-      (recipeService.updateRecipe as jest.Mock).mockResolvedValue({
+      (recipeService.updateRecipe as Mock).mockResolvedValue({
         id: "recipe-1",
         ...recipePayload,
         title: "Pastel de Frango Especial",
@@ -173,7 +174,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
     });
 
     it("deve retornar 404 quando a receita não pertencer ao usuário", async () => {
-      (recipeService.updateRecipe as jest.Mock).mockResolvedValue(null);
+      (recipeService.updateRecipe as Mock).mockResolvedValue(null);
 
       const response = await request(app)
         .patch("/api/recipes/recipe-unknown")
@@ -189,7 +190,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
 
   describe("DELETE /api/recipes/:id", () => {
     it("deve excluir uma receita do usuário autenticado", async () => {
-      (recipeService.deleteRecipe as jest.Mock).mockResolvedValue(true);
+      (recipeService.deleteRecipe as Mock).mockResolvedValue(true);
 
       await request(app)
         .delete("/api/recipes/recipe-1")
@@ -203,7 +204,7 @@ describe("Recipe Routes & Controller (HTTP Integration)", () => {
     });
 
     it("deve retornar 404 quando a receita não pertencer ao usuário", async () => {
-      (recipeService.deleteRecipe as jest.Mock).mockResolvedValue(false);
+      (recipeService.deleteRecipe as Mock).mockResolvedValue(false);
 
       const response = await request(app)
         .delete("/api/recipes/recipe-unknown")
