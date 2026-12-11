@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cheffe
+      POSTGRES_PASSWORD: cheffe_local
+      POSTGRES_DB: cheffe
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cheffe -d cheffe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: ./server
+      target: build
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: postgresql://cheffe:cheffe_local@postgres:5432/cheffe?schema=public
+      DIRECT_URL: postgresql://cheffe:cheffe_local@postgres:5432/cheffe?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./server
+    env_file:
+      - ./server/.env
+    environment:
+      PORT: "3001"
+      NODE_ENV: production
+      DATABASE_URL: postgresql://cheffe:cheffe_local@postgres:5432/cheffe?schema=public
+      DIRECT_URL: postgresql://cheffe:cheffe_local@postgres:5432/cheffe?schema=public
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  client:
+    build:
+      context: ./client
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: http://localhost:3001/api
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./client:/app
+      - client_node_modules:/app/node_modules
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  client_node_modules:
