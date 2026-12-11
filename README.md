@@ -2,6 +2,8 @@
 
 > 🔗 Documento em [Português BR](./README.pt-br.md)
 
+![CI](https://github.com/Tormyze/cheffe/actions/workflows/ci.yml/badge.svg)
+
 A modern, responsive, and functional **full-stack Brazilian recipe application**.
 
 ![Thumb](https://github.com/user-attachments/assets/0ba9623b-40a8-4194-84cc-ff4d340261ba)
@@ -14,24 +16,7 @@ A modern, responsive, and functional **full-stack Brazilian recipe application**
 
 **Cheffe** is an interactive platform for discovering, creating, and organizing Brazilian recipes with a clean, responsive, and accessible experience.
 
-The application combines a React frontend with a Node.js/Express REST API, Prisma ORM, and PostgreSQL. The frontend is deployed on **Vercel**, while the backend API runs on **Render**.
-
-📆 The platform includes:
-- Dynamic recipe search and category filtering with shareable URL parameters;
-- Public recipe browsing and dynamic detail pages (`/receitas/:id`);
-- Interactive ingredient checklists and preparation steps;
-- Account creation and login with JWT authentication and bcrypt password hashing;
-- Profile editing with unique, normalized usernames and bios;
-- Avatar uploads with camera editing controls and responsive profile badges;
-- Recipe photo uploads with drag-and-drop, preview, loading, and replacement states;
-- Automatic image validation and WebP optimization through Multer and Sharp;
-- Public image storage through Supabase Storage;
-- Protected recipe creation, editing, and deletion;
-- Favorite recipes with optimistic UI updates;
-- Recipe ownership displayed through public usernames;
-- Responsive navigation with authenticated and unauthenticated states;
-- RESTful API integration with PostgreSQL persistence;
-- Smooth anchor navigation through the `ScrollToAnchor` component.
+The application combines a React and TypeScript frontend with a Node.js/Express REST API, Prisma ORM, and PostgreSQL. It supports recipe discovery and management, user profiles, authentication, favorites, and image uploads. The frontend is deployed on **Vercel**, while the API runs on **Render**.
 
 > 📌 **Project Status:** Cheffe is a production-ready Full-Stack Application. The frontend is hosted on **Vercel**, and the Node.js/Express API powered by **Prisma ORM** and **PostgreSQL** is hosted on **Render**.
 
@@ -45,7 +30,7 @@ The project follows a Figma-first design workflow:
 
 ## ♨️ Project Goals
 
-The main goal is to practice full-stack web development by combining React, React Router, TypeScript, Tailwind CSS, REST API design, JWT authentication, bcrypt password security, Prisma data modeling, PostgreSQL persistence, Multer and Sharp image processing, Supabase Storage, automated tests, and production deployment with Vercel and Render.
+The project brings together React, TypeScript, REST API design, JWT authentication, Prisma, PostgreSQL, image processing, and cloud storage, with automated testing and a containerized local development environment.
 
 ## 🛠️ Technologies & Tools
 
@@ -66,9 +51,11 @@ The main goal is to practice full-stack web development by combining React, Reac
 ![Multer](https://img.shields.io/badge/Multer-black)
 ![Sharp](https://img.shields.io/badge/Sharp-black)
 ![Supabase](https://img.shields.io/badge/Supabase-black?logo=supabase)
-![Jest](https://img.shields.io/badge/Jest-black?logo=jest)
+![Vitest](https://img.shields.io/badge/Vitest-black?logo=vitest)
 ![Supertest](https://img.shields.io/badge/Supertest-black)
 ![Docker](https://img.shields.io/badge/Docker-black?logo=docker)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-black?logo=docker)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-black?logo=githubactions)
 ![Vercel](https://img.shields.io/badge/Vercel-black?logo=vercel)
 ![Render](https://img.shields.io/badge/Render-black?logo=render)
 ![Figma](https://img.shields.io/badge/Figma-black?logo=figma)
@@ -77,25 +64,19 @@ The main goal is to practice full-stack web development by combining React, Reac
 
 ## ✨ Features
 
-- [x] Decoupled Full-Stack architecture with Vercel frontend and Render API;
-- [x] User registration with name, unique normalized username, bio, email, and password;
-- [x] JWT-based authentication with protected routes and bcrypt password hashing;
-- [x] Auth state persistence and synchronization through React Context and localStorage;
-- [x] Inline profile editing with username uniqueness and bio validation;
-- [x] Avatar uploads with local preview and automatic profile synchronization;
-- [x] Recipe photo uploads with drag-and-drop, validation, preview, loading, and replacement states;
-- [x] Image normalization and WebP optimization with Sharp;
-- [x] Supabase Storage integration through authenticated backend endpoints;
-- [x] Public recipe browsing, search, categories, and URL-based filters;
-- [x] Recipe creation, editing, and deletion restricted to the authenticated owner;
-- [x] Recipe ownership with public username and ChefHat avatar indicators;
-- [x] Favorite recipes restricted to authenticated users;
-- [x] Ingredient checklist and clickable preparation steps;
-- [x] PostgreSQL persistence with Prisma migrations and relational models;
-- [x] REST API integration with Axios and protected JWT requests;
-- [x] Automated backend coverage with Jest and Supertest;
-- [x] Responsive Mobile First layout with reusable React components;
-- [x] Figma MCP configuration for a Figma-first design workflow.
+- [x] Discover recipes with search, category filters, details, and interactive preparation steps;
+- [x] Create and manage recipes, profiles, and favorites with authenticated, owner-protected actions;
+- [x] Upload recipe photos and avatars, with image validation, WebP optimization, and Supabase Storage;
+- [x] Persist relational data in PostgreSQL through Prisma migrations;
+- [x] Run frontend and backend test suites with Vitest (and Supertest for API tests);
+- [x] Validate pull requests and pushes to `main` with GitHub Actions: lint, tests, and builds;
+- [x] Run the app, API, database, and migrations locally with Docker Compose.
+
+## 🧪 Testing, CI & Local Development
+
+The GitHub Actions CI workflow runs on pushes and pull requests targeting `main`. It checks the frontend with linting, tests, and a production build, and the backend with Prisma migrations, tests, and a build.
+
+Docker Compose starts PostgreSQL, applies migrations, and runs the API and frontend for local development. Create `server/.env` from [`server/.env.example`](./server/.env.example), then run `docker compose up --build`. The frontend is available at `http://localhost:5173` and the API at `http://localhost:3001`.
 
 ---
 
