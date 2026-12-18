@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import * as recipeService from "../services/recipeService";
 import { AuthenticatedRequest } from "../middlewares/authMiddleware";
 import type { CreateRecipeInput } from "../types/recipe";
+import { prisma } from "../database/prisma";
 
 export const getRecipes = async (req: Request, res: Response) => {
   try {
@@ -207,8 +208,22 @@ export const deleteRecipe = async (
   }
 };
 
-export const checkHealth = (req: Request, res: Response) =>
-  res.status(200).json({ status: "OK", uptime: process.uptime() });
+export const checkHealth = async (_req: Request, res: Response) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({
+      status: "OK",
+      database: "connected",
+      uptime: process.uptime(),
+    });
+  } catch {
+    res.status(503).json({
+      status: "ERROR",
+      database: "disconnected",
+      uptime: process.uptime(),
+    });
+  }
+};
 
 // recipeController.ts - arquivo do controller da API
 

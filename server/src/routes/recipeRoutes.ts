@@ -12,6 +12,9 @@ import { authenticateToken } from "../middlewares/authMiddleware";
 
 const router = Router();
 
+// monitoramento e keep-alive
+router.get("/health", checkHealth);
+
 router.get("/", getRecipes);
 router.get("/mine", authenticateToken, getMyRecipes);
 router.get("/:id", getRecipeById);
@@ -19,9 +22,6 @@ router.get("/:id", getRecipeById);
 router.post("/", authenticateToken, postRecipe);
 router.patch("/:id", authenticateToken, editRecipe);
 router.delete("/:id", authenticateToken, deleteRecipe);
-
-// monitoramento e keep-alive
-router.get("/health", checkHealth);
 
 export default router;
 
